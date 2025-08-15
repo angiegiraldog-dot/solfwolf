@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 120" width="200" height="120">
+  <!-- Wolf Head -->
+  <g id="wolf-head">
+    <!-- Main head shape -->
+    <path d="M100 20 C80 20, 60 30, 50 50 C40 70, 45 90, 60 100 C75 110, 85 115, 100 115 C115 115, 125 110, 140 100 C155 90, 160 70, 150 50 C140 30, 120 20, 100 20 Z" 
+          fill="#2c2c2c" stroke="#0511F2" stroke-width="1"/>
+    
+    <!-- Ears -->
+    <path d="M70 25 L65 15 L75 20 Z" fill="#1a1a1a" stroke="#13DCF2" stroke-width="0.5"/>
+    <path d="M130 25 L135 15 L125 20 Z" fill="#1a1a1a" stroke="#13DCF2" stroke-width="0.5"/>
+    
+    <!-- Inner ears -->
+    <path d="M70 25 L68 18 L72 22 Z" fill="#D9B79A"/>
+    <path d="M130 25 L132 18 L128 22 Z" fill="#D9B79A"/>
+    
+    <!-- Eyes with blue glow -->
+    <circle cx="75" cy="60" r="8" fill="#0511F2" opacity="0.9"/>
+    <circle cx="125" cy="60" r="8" fill="#0511F2" opacity="0.9"/>
+    <circle cx="75" cy="60" r="4" fill="#13DCF2"/>
+    <circle cx="125" cy="60" r="4" fill="#13DCF2"/>
+    <circle cx="76" cy="58" r="1.5" fill="#ffffff"/>
+    <circle cx="126" cy="58" r="1.5" fill="#ffffff"/>
+    
+    <!-- Blue glow around eyes -->
+    <circle cx="75" cy="60" r="12" fill="none" stroke="#13DCF2" stroke-width="1" opacity="0.6"/>
+    <circle cx="125" cy="60" r="12" fill="none" stroke="#13DCF2" stroke-width="1" opacity="0.6"/>
+    
+    <!-- Muzzle -->
+    <ellipse cx="100" cy="85" rx="15" ry="8" fill="#D9B79A"/>
+    
+    <!-- Nose -->
+    <ellipse cx="100" cy="82" rx="3" ry="2" fill="#0D0D0D"/>
+    
+    <!-- Blue accents on fur -->
+    <path d="M60 40 Q70 35, 80 40" stroke="#13DCF2" stroke-width="1" fill="none" opacity="0.8"/>
+    <path d="M120 40 Q130 35, 140 40" stroke="#13DCF2" stroke-width="1" fill="none" opacity="0.8"/>
+    <path d="M65 70 Q75 65, 85 70" stroke="#1FA2BF" stroke-width="0.8" fill="none" opacity="0.6"/>
+    <path d="M115 70 Q125 65, 135 70" stroke="#1FA2BF" stroke-width="0.8" fill="none" opacity="0.6"/>
+  </g>
+  
+  <!-- Text SOFTWOLF -->
+  <g id="text">
+    <text x="100" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#0D0D0D">
+      <tspan x="100" dy="0">SOFTWOLF</tspan>
+    </text>
+    
+    <!-- Blue outline effect for text -->
+    <text x="100" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="none" stroke="#0511F2" stroke-width="0.5">
+      <tspan x="100" dy="0">SOFTWOLF</tspan>
+    </text>
+    
+    <!-- Inner blue highlight -->
+    <text x="100" y="140" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#13DCF2" opacity="0.7">
+      <tspan x="100" dy="0">SOFTWOLF</tspan>
+    </text>
+  </g>
+</svg> 

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Protecciones de seguridad removidas para desarrollo -->
+    <title>Softwolf - Control de Asistencia Escolar</title>
+    <link rel="icon" type="image/png" href="assets/image/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Pantalla de Login -->
+    <div id="loginScreen" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <img src="assets/image/logo.png" alt="Softwolf Logo" class="logo-image">
+                    <h1>SOFTWOLF</h1>
+                </div>
+                <p>Control de Asistencia Escolar</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i>
+                        Usuario
+                    </label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-lock"></i>
+                        Contraseña
+                    </label>
+                    <div class="password-input">
+                        <input type="password" id="password" name="password" required>
+                        <button type="button" class="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        Recordarme
+                    </label>
+                    <button type="button" id="forgotPassword" class="forgot-link">
+                        ¿Olvidó su contraseña?
+                    </button>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span>Iniciar Sesión</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+            
+            <div class="login-footer">
+                <p>&copy; 2024 Softwolf. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Recuperación de Contraseña Mejorado -->
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content forgot-password-modal">
+            <div class="modal-header">
+                <div class="modal-logo">
+                    <img src="assets/image/logo.png" alt="Softwolf Logo" class="modal-logo-image">
+                <h2>Recuperar Contraseña</h2>
+                </div>
+                <button class="close-modal" id="closeForgotModal">&times;</button>
+            </div>
+            
+            <!-- Paso 1: Identificación del Usuario -->
+            <div id="step1" class="modal-step active">
+                <div class="step-indicator">
+                    <div class="step active">
+                        <div class="step-number">1</div>
+                        <span>Identificación</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <span>Verificación</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <span>Nueva Contraseña</span>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <div class="step-description">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>Identificar Usuario</h3>
+                        <p>Ingrese su información para verificar su identidad y recuperar su contraseña.</p>
+                    </div>
+                    
+                    <form id="identificationForm" class="step-form">
+                        <div class="form-group">
+                            <label for="userType">
+                                <i class="fas fa-users"></i>
+                                Tipo de Usuario
+                            </label>
+                            <select id="userType" required>
+                                <option value="">Seleccione su tipo de usuario</option>
+                                <option value="student">Estudiante</option>
+                                <option value="teacher">Docente</option>
+                                <option value="guardian">Acudiente</option>
+                                <option value="admin">Administrador</option>
+                                <option value="visitor">Visitante</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="documentType">
+                                <i class="fas fa-id-card"></i>
+                                Tipo de Documento
+                            </label>
+                            <select id="documentType" required>
+                                <option value="">Seleccione tipo de documento</option>
+                                <option value="cc">Cédula de Ciudadanía</option>
+                                <option value="ce">Cédula de Extranjería</option>
+                                <option value="ti">Tarjeta de Identidad</option>
+                                <option value="pp">Pasaporte</option>
+                                <option value="nit">NIT</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="documentNumber">
+                                <i class="fas fa-hashtag"></i>
+                                Número de Documento
+                            </label>
+                            <input type="text" id="documentNumber" placeholder="Ej: 12345678" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="recoveryEmail">
+                                <i class="fas fa-envelope"></i>
+                                Correo Electrónico
+                            </label>
+                            <input type="email" id="recoveryEmail" placeholder="su@email.com" required>
+                        </div>
+                        
+                        <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancelRecovery">Cancelar</button>
+                            <button type="submit" class="btn-primary">
+                                <span>Continuar</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+            <!-- Paso 2: Verificación -->
+            <div id="step2" class="modal-step">
+                <div class="step-indicator">
+                    <div class="step completed">
+                        <div class="step-number"><i class="fas fa-check"></i></div>
+                        <span>Identificación</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step active">
+                        <div class="step-number">2</div>
+                        <span>Verificación</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <span>Nueva Contraseña</span>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <div class="step-description">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Verificar Identidad</h3>
+                        <p>Se ha enviado un código de verificación a su correo electrónico.</p>
+            </div>
+            
+                    <form id="verificationForm" class="step-form">
+                        <div class="verification-code-container">
+                            <label for="verificationCode">Código de Verificación</label>
+                            <div class="code-inputs">
+                                <input type="text" class="code-input" maxlength="1" data-index="0">
+                                <input type="text" class="code-input" maxlength="1" data-index="1">
+                                <input type="text" class="code-input" maxlength="1" data-index="2">
+                                <input type="text" class="code-input" maxlength="1" data-index="3">
+                                <input type="text" class="code-input" maxlength="1" data-index="4">
+                                <input type="text" class="code-input" maxlength="1" data-index="5">
+                            </div>
+                            <div class="code-timer">
+                                <span id="timerText">Reenviar código en: </span>
+                                <span id="timer" class="timer">05:00</span>
+                            </div>
+            </div>
+            
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="backToStep1">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>Atrás</span>
+                    </button>
+                            <button type="submit" class="btn-primary">
+                                <span>Verificar</span>
+                                <i class="fas fa-check"></i>
+                    </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Paso 3: Nueva Contraseña -->
+            <div id="step3" class="modal-step">
+                <div class="step-indicator">
+                    <div class="step completed">
+                        <div class="step-number"><i class="fas fa-check"></i></div>
+                        <span>Identificación</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step completed">
+                        <div class="step-number"><i class="fas fa-check"></i></div>
+                        <span>Verificación</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step active">
+                        <div class="step-number">3</div>
+                        <span>Nueva Contraseña</span>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <div class="step-description">
+                        <i class="fas fa-key"></i>
+                        <h3>Crear Nueva Contraseña</h3>
+                        <p>Ingrese su nueva contraseña siguiendo las recomendaciones de seguridad.</p>
+                    </div>
+                    
+                    <form id="newPasswordForm" class="step-form">
+                        <div class="form-group">
+                            <label for="newPassword">
+                                <i class="fas fa-lock"></i>
+                                Nueva Contraseña
+                            </label>
+                            <div class="password-input">
+                                <input type="password" id="newPassword" required>
+                                <button type="button" class="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill" id="strengthFill"></div>
+                                </div>
+                                <span class="strength-text" id="strengthText">Fuerza de la contraseña</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmPassword">
+                                <i class="fas fa-lock"></i>
+                                Confirmar Contraseña
+                            </label>
+                            <div class="password-input">
+                                <input type="password" id="confirmPassword" required>
+                                <button type="button" class="toggle-password">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="password-requirements">
+                            <h4>Requisitos de Seguridad:</h4>
+                            <ul>
+                                <li id="req-length"><i class="fas fa-circle"></i> Mínimo 8 caracteres</li>
+                                <li id="req-uppercase"><i class="fas fa-circle"></i> Al menos una mayúscula</li>
+                                <li id="req-lowercase"><i class="fas fa-circle"></i> Al menos una minúscula</li>
+                                <li id="req-number"><i class="fas fa-circle"></i> Al menos un número</li>
+                                <li id="req-special"><i class="fas fa-circle"></i> Al menos un carácter especial</li>
+                            </ul>
+                    </div>
+                    
+                        <div class="form-actions">
+                            <button type="button" class="btn-secondary" id="backToStep2">
+                                <i class="fas fa-arrow-left"></i>
+                                <span>Atrás</span>
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <span>Cambiar Contraseña</span>
+                                <i class="fas fa-save"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Paso 4: Éxito -->
+            <div id="step4" class="modal-step">
+                <div class="step-content success-step">
+                    <div class="success-animation">
+                        <div class="success-circle">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    <h3>¡Contraseña Cambiada Exitosamente!</h3>
+                    <p>Su contraseña ha sido actualizada. Ya puede iniciar sesión con su nueva contraseña.</p>
+                    <div class="success-actions">
+                        <button type="button" class="btn-primary" id="goToLogin">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Ir al Login</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Script específico para la página de login
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginForm = document.getElementById('loginForm');
+            
+            loginForm.addEventListener('submit', async function(e) {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const password = document.getElementById('password').value;
+                const rememberMe = document.getElementById('rememberMe').checked;
+                
+                try {
+                    // Mostrar estado de carga
+                    const loginBtn = document.querySelector('.login-btn');
+                    loginBtn.classList.add('loading');
+                    loginBtn.disabled = true;
+                    
+                    // Intentar login con la API
+                    const response = await api.login(username, password);
+                    
+                    if (response.success) {
+                        // Guardar preferencia de "recordarme"
+                        if (rememberMe) {
+                            localStorage.setItem('softwolf_remember', 'true');
+                        }
+                        
+                        // Redirigir a la pantalla de bienvenida
+                        window.location.href = 'welcome.html';
+                    } else {
+                        throw new Error(response.message || 'Error en el inicio de sesión');
+                    }
+                    
+                } catch (error) {
+                    console.error('Error en login:', error);
+                    
+                    // Mostrar mensaje de error específico
+                    let errorMessage = 'Error en el inicio de sesión. Intente nuevamente.';
+                    
+                    if (error.message.includes('Credenciales inválidas')) {
+                        errorMessage = 'Nombre de usuario o contraseña incorrectos.';
+                    } else if (error.message.includes('NetworkError')) {
+                        errorMessage = 'Error de conexión. Verifique su conexión a internet.';
+                    } else if (error.message.includes('fetch')) {
+                        errorMessage = 'No se pudo conectar con el servidor. Verifique que el backend esté ejecutándose.';
+                    }
+                    
+                    alert(errorMessage);
+                } finally {
+                    const loginBtn = document.querySelector('.login-btn');
+                    loginBtn.classList.remove('loading');
+                    loginBtn.disabled = false;
+                }
+            });
+            
+            // Sistema de Recuperación de Contraseña Mejorado
+            const forgotPasswordBtn = document.getElementById('forgotPassword');
+            const forgotPasswordModal = document.getElementById('forgotPasswordModal');
+            const closeModal = document.getElementById('closeForgotModal');
+            const cancelBtn = document.getElementById('cancelRecovery');
+            
+            // Funciones de utilidad locales (fallback si utils.js no carga)
+            const Notification = {
+                error: (msg) => alert('Error: ' + msg),
+                success: (msg) => alert('Éxito: ' + msg),
+                info: (msg) => alert('Info: ' + msg)
+            };
+            
+            const Validation = {
+                isValidEmail: (email) => {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    return emailRegex.test(email);
+                }
+            };
+            
+            let currentStep = 1;
+            let timerInterval;
+            let verificationCode = '';
+            
+            // Abrir modal
+            forgotPasswordBtn.addEventListener('click', function() {
+                forgotPasswordModal.classList.add('show');
+                resetModal();
+            });
+            
+            // Cerrar modal
+            [closeModal, cancelBtn].forEach(btn => {
+                btn.addEventListener('click', function() {
+                    closeForgotModal();
+                });
+            });
+            
+            // Cerrar modal al hacer clic fuera
+            forgotPasswordModal.addEventListener('click', function(e) {
+                if (e.target === forgotPasswordModal) {
+                    closeForgotModal();
+                }
+            });
+            
+            function closeForgotModal() {
+                forgotPasswordModal.classList.remove('show');
+                resetModal();
+                clearInterval(timerInterval);
+            }
+            
+            function resetModal() {
+                currentStep = 1;
+                showStep(1);
+                clearInterval(timerInterval);
+                document.getElementById('identificationForm').reset();
+                document.getElementById('verificationForm').reset();
+                document.getElementById('newPasswordForm').reset();
+            }
+            
+            function showStep(step) {
+                // Ocultar todos los pasos
+                document.querySelectorAll('.modal-step').forEach(s => s.classList.remove('active'));
+                // Mostrar el paso actual
+                document.getElementById(`step${step}`).classList.add('active');
+                currentStep = step;
+            }
+            
+            // Paso 1: Identificación
+            document.getElementById('identificationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const userType = document.getElementById('userType').value;
+                const documentType = document.getElementById('documentType').value;
+                const documentNumber = document.getElementById('documentNumber').value;
+                const email = document.getElementById('recoveryEmail').value;
+                
+                // Validación básica
+                if (!userType || !documentType || !documentNumber || !email) {
+                    Notification.error('Por favor complete todos los campos');
+                    return;
+                }
+                
+                if (!Validation.isValidEmail(email)) {
+                    Notification.error('Por favor ingrese un email válido');
+                    return;
+                }
+                
+                // Simular envío de código
+                Notification.success('Código de verificación enviado a su email');
+                showStep(2);
+                startTimer();
+                generateVerificationCode();
+            });
+            
+            // Paso 2: Verificación
+            document.getElementById('verificationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const codeInputs = document.querySelectorAll('.code-input');
+                const enteredCode = Array.from(codeInputs).map(input => input.value).join('');
+                
+                if (enteredCode === verificationCode) {
+                    Notification.success('Código verificado correctamente');
+                    showStep(3);
+                } else {
+                    Notification.error('Código incorrecto. Intente nuevamente');
+                    codeInputs.forEach(input => input.value = '');
+                    codeInputs[0].focus();
+                }
+            });
+            
+            // Paso 3: Nueva Contraseña
+            document.getElementById('newPasswordForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = document.getElementById('confirmPassword').value;
+                
+                if (newPassword !== confirmPassword) {
+                    Notification.error('Las contraseñas no coinciden');
+                    return;
+                }
+                
+                if (!isPasswordStrong(newPassword)) {
+                    Notification.error('La contraseña no cumple con los requisitos de seguridad');
+                    return;
+                }
+                
+                // Simular cambio de contraseña
+                Notification.success('Contraseña cambiada exitosamente');
+                showStep(4);
+            });
+            
+            // Navegación entre pasos
+            document.getElementById('backToStep1').addEventListener('click', function() {
+                showStep(1);
+                clearInterval(timerInterval);
+            });
+            
+            document.getElementById('backToStep2').addEventListener('click', function() {
+                showStep(2);
+                startTimer();
+            });
+            
+            document.getElementById('goToLogin').addEventListener('click', function() {
+                closeForgotModal();
+            });
+            
+            // Funciones auxiliares
+            function generateVerificationCode() {
+                verificationCode = Math.floor(100000 + Math.random() * 900000).toString();
+                console.log('Código de verificación:', verificationCode); // Para testing
+            }
+            
+            function startTimer() {
+                let timeLeft = 300; // 5 minutos
+                const timerElement = document.getElementById('timer');
+                const timerText = document.getElementById('timerText');
+                
+                clearInterval(timerInterval);
+                
+                timerInterval = setInterval(function() {
+                    const minutes = Math.floor(timeLeft / 60);
+                    const seconds = timeLeft % 60;
+                    
+                    timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        timerText.textContent = 'Código expirado. ';
+                        timerElement.innerHTML = '<button type="button" id="resendCode" class="resend-btn">Reenviar</button>';
+                        
+                        document.getElementById('resendCode').addEventListener('click', function() {
+                            generateVerificationCode();
+                            Notification.success('Nuevo código enviado');
+                            startTimer();
+                        });
+                    }
+                    
+                    timeLeft--;
+                }, 1000);
+            }
+            
+            function isPasswordStrong(password) {
+                const requirements = {
+                    length: password.length >= 8,
+                    uppercase: /[A-Z]/.test(password),
+                    lowercase: /[a-z]/.test(password),
+                    number: /\d/.test(password),
+                    special: /[!@#$%^&*(),.?":{}|<>]/.test(password)
+                };
+                
+                return Object.values(requirements).every(req => req);
+            }
+            
+            // Manejo de inputs de código de verificación
+            document.querySelectorAll('.code-input').forEach((input, index) => {
+                input.addEventListener('input', function(e) {
+                    if (e.target.value.length === 1) {
+                        if (index < 5) {
+                            document.querySelector(`[data-index="${index + 1}"]`).focus();
+                        }
+                    }
+                });
+                
+                input.addEventListener('keydown', function(e) {
+                    if (e.key === 'Backspace' && e.target.value === '') {
+                        if (index > 0) {
+                            document.querySelector(`[data-index="${index - 1}"]`).focus();
+                        }
+                    }
+                });
+            });
+            
+            // Validación de contraseña en tiempo real
+            document.getElementById('newPassword').addEventListener('input', function(e) {
+                const password = e.target.value;
+                validatePassword(password);
+            });
+            
+            // Validación de confirmación de contraseña
+            document.getElementById('confirmPassword').addEventListener('input', function(e) {
+                const newPassword = document.getElementById('newPassword').value;
+                const confirmPassword = e.target.value;
+                
+                if (confirmPassword && newPassword !== confirmPassword) {
+                    e.target.classList.add('error');
+                    e.target.setCustomValidity('Las contraseñas no coinciden');
+                } else {
+                    e.target.classList.remove('error');
+                    e.target.setCustomValidity('');
+                }
+            });
+            
+            function validatePassword(password) {
+                const requirements = {
+                    length: password.length >= 8,
+                    uppercase: /[A-Z]/.test(password),
+                    lowercase: /[a-z]/.test(password),
+                    number: /\d/.test(password),
+                    special: /[!@#$%^&*(),.?":{}|<>]/.test(password)
+                };
+                
+                // Actualizar indicadores visuales
+                Object.keys(requirements).forEach(req => {
+                    const element = document.getElementById(`req-${req}`);
+                    if (element) {
+                        const icon = element.querySelector('i');
+                        if (requirements[req]) {
+                            icon.className = 'fas fa-check';
+                            element.classList.add('valid');
+                        } else {
+                            icon.className = 'fas fa-circle';
+                            element.classList.remove('valid');
+                        }
+                    }
+                });
+                
+                // Actualizar barra de fuerza
+                const strengthFill = document.getElementById('strengthFill');
+                const strengthText = document.getElementById('strengthText');
+                const validCount = Object.values(requirements).filter(Boolean).length;
+                
+                const strength = validCount / 5;
+                strengthFill.style.width = `${strength * 100}%`;
+                
+                if (strength <= 0.2) {
+                    strengthFill.className = 'strength-fill weak';
+                    strengthText.textContent = 'Muy débil';
+                } else if (strength <= 0.4) {
+                    strengthFill.className = 'strength-fill weak';
+                    strengthText.textContent = 'Débil';
+                } else if (strength <= 0.6) {
+                    strengthFill.className = 'strength-fill medium';
+                    strengthText.textContent = 'Media';
+                } else if (strength <= 0.8) {
+                    strengthFill.className = 'strength-fill strong';
+                    strengthText.textContent = 'Fuerte';
+                } else {
+                    strengthFill.className = 'strength-fill very-strong';
+                    strengthText.textContent = 'Muy fuerte';
+                }
+            }
+            
+            // Toggle password visibility en el login principal
+            const togglePassword = document.querySelector('.toggle-password');
+            const passwordInput = document.getElementById('password');
+            
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                const icon = togglePassword.querySelector('i');
+                icon.className = type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+            });
+            
+            // Toggle password visibility en el modal
+            document.querySelectorAll('.modal-step .toggle-password').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const passwordInput = this.parentNode.querySelector('input');
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    const icon = this.querySelector('i');
+                    icon.className = type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+                });
+            });
+        });
+    </script>
+</body>
+</html> 

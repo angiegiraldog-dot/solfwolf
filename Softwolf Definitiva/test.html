@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Softwolf Frontend</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        .success {
+            color: #4CAF50;
+            font-size: 24px;
+            margin: 20px 0;
+        }
+        .info {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .btn {
+            background: #4CAF50;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐺 Softwolf Frontend</h1>
+        <div class="success">✅ Servidor funcionando correctamente</div>
+        
+        <div class="info">
+            <h3>Páginas disponibles:</h3>
+            <p><strong>Login:</strong> <a href="/" class="btn">Ir al Login</a></p>
+            <p><strong>Bienvenida:</strong> <a href="/welcome.html" class="btn">Página de Bienvenida</a></p>
+            <p><strong>Dashboard Admin:</strong> <a href="/dashboard/admin.html" class="btn">Admin</a></p>
+            <p><strong>Dashboard Teacher:</strong> <a href="/dashboard/teacher.html" class="btn">Teacher</a></p>
+            <p><strong>Dashboard Student:</strong> <a href="/dashboard/student.html" class="btn">Student</a></p>
+            <p><strong>Dashboard Guardian:</strong> <a href="/dashboard/guardian.html" class="btn">Guardian</a></p>
+            <p><strong>Dashboard Visitor:</strong> <a href="/dashboard/visitor.html" class="btn">Visitor</a></p>
+        </div>
+        
+        <div class="info">
+            <h3>Estado del sistema:</h3>
+            <p>🔓 <strong>Sin protecciones de seguridad</strong></p>
+            <p>🌐 <strong>CORS habilitado para todas las rutas</strong></p>
+            <p>📁 <strong>Archivos estáticos servidos correctamente</strong></p>
+        </div>
+        
+        <div class="info">
+            <h3>Información técnica:</h3>
+            <p><strong>Servidor:</strong> Node.js HTTP</p>
+            <p><strong>Puerto:</strong> 3000</p>
+            <p><strong>Modo:</strong> Desarrollo (sin restricciones)</p>
+        </div>
+    </div>
+</body>
+</html>

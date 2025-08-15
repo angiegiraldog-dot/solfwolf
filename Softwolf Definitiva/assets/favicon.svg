@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Wolf Head for favicon -->
+  <g id="wolf-head-favicon">
+    <!-- Main head shape -->
+    <path d="M16 4 C12 4, 8 6, 6 10 C4 14, 5 18, 8 20 C12 22, 14 23, 16 23 C18 23, 20 22, 24 20 C27 18, 28 14, 26 10 C24 6, 20 4, 16 4 Z" 
+          fill="#2c2c2c" stroke="#0511F2" stroke-width="0.5"/>
+    
+    <!-- Ears -->
+    <path d="M10 6 L8 4 L11 5 Z" fill="#1a1a1a" stroke="#13DCF2" stroke-width="0.2"/>
+    <path d="M22 6 L24 4 L21 5 Z" fill="#1a1a1a" stroke="#13DCF2" stroke-width="0.2"/>
+    
+    <!-- Inner ears -->
+    <path d="M10 6 L9 5 L10.5 5.5 Z" fill="#D9B79A"/>
+    <path d="M22 6 L23 5 L21.5 5.5 Z" fill="#D9B79A"/>
+    
+    <!-- Eyes with blue glow -->
+    <circle cx="11" cy="12" r="2" fill="#0511F2" opacity="0.9"/>
+    <circle cx="21" cy="12" r="2" fill="#0511F2" opacity="0.9"/>
+    <circle cx="11" cy="12" r="1" fill="#13DCF2"/>
+    <circle cx="21" cy="12" r="1" fill="#13DCF2"/>
+    <circle cx="11.2" cy="11.5" r="0.3" fill="#ffffff"/>
+    <circle cx="21.2" cy="11.5" r="0.3" fill="#ffffff"/>
+    
+    <!-- Blue glow around eyes -->
+    <circle cx="11" cy="12" r="3" fill="none" stroke="#13DCF2" stroke-width="0.3" opacity="0.6"/>
+    <circle cx="21" cy="12" r="3" fill="none" stroke="#13DCF2" stroke-width="0.3" opacity="0.6"/>
+    
+    <!-- Muzzle -->
+    <ellipse cx="16" cy="18" rx="3" ry="1.5" fill="#D9B79A"/>
+    
+    <!-- Nose -->
+    <ellipse cx="16" cy="17.5" rx="0.8" ry="0.5" fill="#0D0D0D"/>
+    
+    <!-- Blue accents on fur -->
+    <path d="M8 9 Q10 8, 12 9" stroke="#13DCF2" stroke-width="0.3" fill="none" opacity="0.8"/>
+    <path d="M20 9 Q22 8, 24 9" stroke="#13DCF2" stroke-width="0.3" fill="none" opacity="0.8"/>
+  </g>
+</svg> 

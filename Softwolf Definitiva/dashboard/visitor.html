@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Protecciones de seguridad removidas para desarrollo -->
+    <title>Dashboard Visitante - Softwolf</title>
+    <link rel="icon" type="image/png" href="../assets/image/logo.png">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header del Dashboard -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo-small">
+                    <img src="../assets/image/logo.png" alt="Softwolf Logo" class="logo-image-small">
+                    <span>Softwolf</span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <h1>Panel de Visitante</h1>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="userName">Visitante</span>
+                    <span id="userRole">Visitante</span>
+                </div>
+                <div class="user-actions">
+                    <button id="profileBtn" class="btn-icon" title="Perfil">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                    <button id="logoutBtn" class="btn-icon" title="Cerrar Sesión">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Información de Bienvenida -->
+            <section class="welcome-panel">
+                <div class="welcome-content">
+                    <div class="welcome-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <div class="welcome-text">
+                        <h2>¡Bienvenido a Softwolf!</h2>
+                        <p>Gracias por visitar nuestra institución. Su registro temporal ha sido procesado correctamente.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Información del Visitante -->
+            <section class="visitor-info">
+                <h2>Información del Registro</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <i class="fas fa-user"></i>
+                        <h4>Datos Personales</h4>
+                        <div id="visitorData">
+                            <p><strong>Nombre:</strong> <span id="visitorName">Visitante</span></p>
+                            <p><strong>Documento:</strong> <span id="visitorDocument">--</span></p>
+                            <p><strong>Motivo:</strong> <span id="visitorReason">--</span></p>
+                        </div>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>Horario de Visita</h4>
+                        <div id="visitSchedule">
+                            <p><strong>Hora de Entrada:</strong> <span id="entryTime">--:--</span></p>
+                            <p><strong>Hora de Salida:</strong> <span id="exitTime">--:--</span></p>
+                            <p><strong>Duración Máxima:</strong> 2 horas</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Instrucciones de Seguridad -->
+            <section class="security-instructions">
+                <h2>Instrucciones de Seguridad</h2>
+                <div class="instructions-grid">
+                    <div class="instruction-card">
+                        <i class="fas fa-id-badge"></i>
+                        <h4>Identificación</h4>
+                        <p>Mantenga su identificación visible en todo momento durante su visita.</p>
+                    </div>
+                    <div class="instruction-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Áreas Permitidas</h4>
+                        <p>Solo puede acceder a las áreas autorizadas según su motivo de visita.</p>
+                    </div>
+                    <div class="instruction-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>Comunicación</h4>
+                        <p>Mantenga su teléfono disponible para comunicaciones de emergencia.</p>
+                    </div>
+                    <div class="instruction-card">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <h4>Salida</h4>
+                        <p>Registre su salida en el punto de control antes de abandonar las instalaciones.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contactos de Emergencia -->
+            <section class="emergency-contacts">
+                <h2>Contactos de Emergencia</h2>
+                <div class="contacts-grid">
+                    <div class="contact-card">
+                        <i class="fas fa-phone"></i>
+                        <h4>Seguridad</h4>
+                        <p>Extensión: 101</p>
+                        <p>Celular: 300-123-4567</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-user-shield"></i>
+                        <h4>Administración</h4>
+                        <p>Extensión: 102</p>
+                        <p>Email: admin@softwolf.edu</p>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fas fa-first-aid"></i>
+                        <h4>Enfermería</h4>
+                        <p>Extensión: 103</p>
+                        <p>Celular: 300-987-6543</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mapa de Instalaciones -->
+            <section class="facilities-map">
+                <h2>Mapa de Instalaciones</h2>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map"></i>
+                        <h4>Mapa Interactivo</h4>
+                        <p>Haga clic para ver el mapa detallado de las instalaciones</p>
+                        <button class="btn btn-primary" onclick="showMap()">
+                            <i class="fas fa-map-marked-alt"></i> Ver Mapa
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de Registro de Salida -->
+    <div id="exitModal" class="modal-overlay" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title">Registro de Salida</h3>
+                <button class="modal-close" onclick="closeExitModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="exit-confirmation">
+                    <i class="fas fa-sign-out-alt" style="font-size: 3rem; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                    <h4>¿Está seguro de que desea registrar su salida?</h4>
+                    <p>Al confirmar, se registrará la hora de salida y finalizará su visita.</p>
+                    <div class="exit-time">
+                        <p><strong>Hora de Salida:</strong> <span id="exitTimeDisplay"></span></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeExitModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="confirmExit()">Confirmar Salida</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Mapa -->
+    <div id="mapModal" class="modal-overlay" style="display: none;">
+        <div class="modal-dialog" style="max-width: 800px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Mapa de Instalaciones</h3>
+                <button class="modal-close" onclick="closeMapModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="map-content">
+                    <div class="map-legend">
+                        <h4>Leyenda</h4>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: var(--success-color);"></span>
+                            <span>Áreas Públicas</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: var(--warning-color);"></span>
+                            <span>Áreas Restringidas</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-color" style="background: var(--primary-color);"></span>
+                            <span>Puntos de Control</span>
+                        </div>
+                    </div>
+                    <div class="map-image">
+                        <i class="fas fa-map-marked-alt" style="font-size: 10rem; color: var(--text-muted);"></i>
+                        <p>Mapa interactivo de las instalaciones</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../js/utils.js"></script>
+    <script>
+        // Script específico para el dashboard de visitante
+        document.addEventListener('DOMContentLoaded', function() {
+            // Modo standalone - sin verificación de autenticación
+            const userData = { firstName: 'Carlos', lastName: 'Ruiz', role: 'visitante' };
+            
+            // Actualizar información del usuario
+            updateUserInfo(userData);
+            
+            // Cargar datos del visitante
+            loadVisitorData();
+            
+            // Configurar event listeners
+            setupEventListeners();
+            
+            // Iniciar temporizador de visita
+            startVisitTimer();
+        });
+
+        function updateUserInfo(userData) {
+            document.getElementById('userName').textContent = `${userData.firstName} ${userData.lastName}`;
+            document.getElementById('userRole').textContent = userData.role;
+        }
+
+        function loadVisitorData() {
+            // Simular datos del visitante
+            const visitorData = {
+                name: 'Carlos Rodríguez',
+                document: 'CC 12345678',
+                reason: 'Reunión con docente',
+                entryTime: new Date().toLocaleTimeString('es-ES', { 
+                    hour: '2-digit', 
+                    minute: '2-digit' 
+                }),
+                exitTime: '--:--'
+            };
+            
+            // Actualizar información en la interfaz
+            document.getElementById('visitorName').textContent = visitorData.name;
+            document.getElementById('visitorDocument').textContent = visitorData.document;
+            document.getElementById('visitorReason').textContent = visitorData.reason;
+            document.getElementById('entryTime').textContent = visitorData.entryTime;
+            document.getElementById('exitTime').textContent = visitorData.exitTime;
+            
+            // Guardar datos en localStorage
+            localStorage.setItem('visitor_data', JSON.stringify(visitorData));
+        }
+
+        function setupEventListeners() {
+            // Botón de logout (registro de salida)
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                showExitModal();
+            });
+
+            // Botón de perfil
+            document.getElementById('profileBtn').addEventListener('click', function() {
+                showNotification('Perfil de visitante en desarrollo', 'info');
+            });
+        }
+
+        function startVisitTimer() {
+            // Simular temporizador de visita (2 horas máximo)
+            const visitStartTime = new Date();
+            const maxVisitDuration = 2 * 60 * 60 * 1000; // 2 horas en milisegundos
+            
+            setInterval(() => {
+                const currentTime = new Date();
+                const elapsedTime = currentTime - visitStartTime;
+                
+                if (elapsedTime >= maxVisitDuration) {
+                    showNotification('Su tiempo de visita ha expirado. Por favor registre su salida.', 'warning');
+                }
+            }, 60000); // Verificar cada minuto
+        }
+
+        function showExitModal() {
+            const currentTime = new Date().toLocaleTimeString('es-ES', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            document.getElementById('exitTimeDisplay').textContent = currentTime;
+            document.getElementById('exitModal').style.display = 'flex';
+        }
+
+        function closeExitModal() {
+            document.getElementById('exitModal').style.display = 'none';
+        }
+
+        function confirmExit() {
+            const currentTime = new Date().toLocaleTimeString('es-ES', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            // Actualizar hora de salida
+            document.getElementById('exitTime').textContent = currentTime;
+            
+            // Simular registro de salida
+            showNotification('Salida registrada exitosamente. ¡Gracias por su visita!', 'success');
+            
+            // Cerrar modal
+            closeExitModal();
+            
+            // Redirigir después de un breve delay
+            setTimeout(() => {
+                localStorage.removeItem('softwolf_user');
+                localStorage.removeItem('softwolf_token');
+                localStorage.removeItem('softwolf_remember');
+                localStorage.removeItem('visitor_data');
+                window.location.href = '../index.html';
+            }, 3000);
+        }
+
+        function showMap() {
+            document.getElementById('mapModal').style.display = 'flex';
+        }
+
+        function closeMapModal() {
+            document.getElementById('mapModal').style.display = 'none';
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+
+        // Cerrar modales al hacer clic fuera
+        document.addEventListener('click', function(e) {
+            const exitModal = document.getElementById('exitModal');
+            const mapModal = document.getElementById('mapModal');
+            
+            if (e.target === exitModal) {
+                closeExitModal();
+            }
+            if (e.target === mapModal) {
+                closeMapModal();
+            }
+        });
+    </script>
+
+    <style>
+        .welcome-panel {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .welcome-content {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .welcome-icon {
+            font-size: 4rem;
+            opacity: 0.9;
+        }
+
+        .welcome-text h2 {
+            margin: 0 0 1rem 0;
+            color: white;
+        }
+
+        .welcome-text p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: var(--font-size-lg);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .instructions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .instruction-card {
+            background: var(--bg-primary);
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .instruction-card i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .instruction-card h4 {
+            margin: 0 0 1rem 0;
+            color: var(--text-primary);
+        }
+
+        .instruction-card p {
+            margin: 0;
+            color: var(--text-secondary);
+        }
+
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .contact-card {
+            background: var(--bg-primary);
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-card i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .contact-card h4 {
+            margin: 0 0 1rem 0;
+            color: var(--text-primary);
+        }
+
+        .contact-card p {
+            margin: 0.5rem 0;
+            color: var(--text-secondary);
+        }
+
+        .map-container {
+            background: var(--bg-primary);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            margin-top: 1rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .map-placeholder {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .map-placeholder h4 {
+            margin: 0 0 1rem 0;
+            color: var(--text-primary);
+        }
+
+        .map-placeholder p {
+            margin: 0 0 2rem 0;
+            color: var(--text-secondary);
+        }
+
+        .exit-confirmation {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .exit-time {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin: 1rem 0;
+        }
+
+        .map-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+
+        .map-legend h4 {
+            margin: 0 0 1rem 0;
+            color: var(--text-primary);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .map-image {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .welcome-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .map-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html> 

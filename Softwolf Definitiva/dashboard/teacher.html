@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Protecciones de seguridad removidas para desarrollo -->
+    <title>Dashboard Docente - Softwolf</title>
+    <link rel="icon" type="image/png" href="../assets/image/logo.png">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header del Dashboard -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo-small">
+                    <img src="../assets/image/logo.png" alt="Softwolf Logo" class="logo-image-small">
+                    <span>Softwolf</span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <h1>Panel de Docente</h1>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="userName">Docente</span>
+                    <span id="userRole">Docente</span>
+                </div>
+                <div class="user-actions">
+                    <button id="profileBtn" class="btn-icon" title="Perfil">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                    <button id="logoutBtn" class="btn-icon" title="Cerrar Sesión">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Panel de Acciones Rápidas -->
+            <section class="quick-actions">
+                <h2>Acciones Rápidas</h2>
+                <div class="action-buttons">
+                    <button class="action-btn" id="viewStudentsBtn">
+                        <i class="fas fa-users"></i>
+                        <span>Ver Estudiantes</span>
+                    </button>
+                    <button class="action-btn" id="attendanceReportBtn">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reporte Asistencia</span>
+                    </button>
+                    <button class="action-btn" id="notificationsBtn">
+                        <i class="fas fa-bell"></i>
+                        <span>Notificaciones</span>
+                    </button>
+                    <button class="action-btn" id="scheduleBtn">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Horario</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Estadísticas de Clase -->
+            <section class="class-stats">
+                <h2>Estadísticas de Mi Clase</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-content">
+                            <h3 id="totalStudents">32</h3>
+                            <p>Estudiantes</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-check"></i>
+                        <div class="stat-content">
+                            <h3 id="presentToday">28</h3>
+                            <p>Presentes Hoy</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-user-times"></i>
+                        <div class="stat-content">
+                            <h3 id="absentToday">4</h3>
+                            <p>Ausentes Hoy</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-clock"></i>
+                        <div class="stat-content">
+                            <h3 id="lateToday">3</h3>
+                            <p>Llegadas Tarde</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lista de Estudiantes -->
+            <section class="students-list">
+                <h2>Lista de Estudiantes</h2>
+                <div class="table-container">
+                    <div class="table-header">
+                        <div class="search-box">
+                            <input type="text" id="studentSearch" placeholder="Buscar estudiantes...">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <button class="btn btn-primary" id="exportAttendanceBtn">
+                            <i class="fas fa-download"></i> Exportar Asistencia
+                        </button>
+                    </div>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Estudiante</th>
+                                <th>Hora Entrada</th>
+                                <th>Estado</th>
+                                <th>Asistencia Semanal</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTable">
+                            <tr>
+                                <td colspan="5" class="text-center">Cargando estudiantes...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Notificaciones -->
+            <section class="notifications-panel">
+                <h2>Notificaciones Recientes</h2>
+                <div class="notifications-list" id="notificationsList">
+                    <div class="notification-item">
+                        <i class="fas fa-info-circle"></i>
+                        <div class="notification-content">
+                            <h4>Juan Pérez llegó tarde</h4>
+                            <p>Hora de llegada: 6:25 AM</p>
+                            <span class="notification-time">Hace 5 minutos</span>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="notification-content">
+                            <h4>María García presente</h4>
+                            <p>Hora de llegada: 6:08 AM</p>
+                            <span class="notification-time">Hace 15 minutos</span>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="notification-content">
+                            <h4>Carlos López ausente</h4>
+                            <p>No se ha registrado entrada</p>
+                            <span class="notification-time">Hace 30 minutos</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de Detalles de Estudiante -->
+    <div id="studentModal" class="modal-overlay" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title">Detalles del Estudiante</h3>
+                <button class="modal-close" onclick="closeStudentModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="studentDetails">
+                    <div class="student-info">
+                        <h4 id="studentName">Nombre del Estudiante</h4>
+                        <p><strong>ID:</strong> <span id="studentId"></span></p>
+                        <p><strong>Email:</strong> <span id="studentEmail"></span></p>
+                        <p><strong>Acudiente:</strong> <span id="studentGuardian"></span></p>
+                    </div>
+                    <div class="attendance-history">
+                        <h4>Historial de Asistencia (Últimos 7 días)</h4>
+                        <div id="attendanceHistory"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeStudentModal()">Cerrar</button>
+                <button class="btn btn-primary" onclick="contactGuardian()">Contactar Acudiente</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../js/utils.js"></script>
+    <script>
+        // Script específico para el dashboard de docente
+        document.addEventListener('DOMContentLoaded', function() {
+            // Modo standalone - sin verificación de autenticación
+            const userData = { firstName: 'María', lastName: 'García', role: 'docente' };
+            
+            // Actualizar información del usuario
+            updateUserInfo(userData);
+            
+            // Cargar datos de la clase
+            loadClassData();
+            
+            // Configurar event listeners
+            setupEventListeners();
+        });
+
+        function updateUserInfo(userData) {
+            document.getElementById('userName').textContent = `${userData.firstName} ${userData.lastName}`;
+            document.getElementById('userRole').textContent = userData.role;
+        }
+
+        async function loadClassData() {
+            try {
+                // Simular carga de datos
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Cargar lista de estudiantes
+                loadStudentsTable();
+                
+            } catch (error) {
+                console.error('Error al cargar datos de la clase:', error);
+            }
+        }
+
+        function loadStudentsTable() {
+            // Simular datos de estudiantes
+            const mockStudents = [
+                { id: 1, name: 'Juan Pérez', entryTime: '06:12', status: 'on-time', weeklyAttendance: '5/5' },
+                { id: 2, name: 'María García', entryTime: '06:08', status: 'early', weeklyAttendance: '5/5' },
+                { id: 3, name: 'Carlos López', entryTime: '--:--', status: 'absent', weeklyAttendance: '3/5' },
+                { id: 4, name: 'Ana Rodríguez', entryTime: '06:25', status: 'late', weeklyAttendance: '4/5' },
+                { id: 5, name: 'Luis Martínez', entryTime: '06:11', status: 'on-time', weeklyAttendance: '5/5' }
+            ];
+            
+            const tbody = document.getElementById('studentsTable');
+            tbody.innerHTML = '';
+            
+            mockStudents.forEach(student => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.name}</td>
+                    <td>${student.entryTime}</td>
+                    <td><span class="badge badge-${getStatusClass(student.status)}">${getStatusText(student.status)}</span></td>
+                    <td>${student.weeklyAttendance}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline" onclick="viewStudentDetails(${student.id})" title="Ver Detalles">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="btn btn-sm btn-primary" onclick="contactStudent(${student.id})" title="Contactar">
+                            <i class="fas fa-envelope"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function getStatusClass(status) {
+            const statusClasses = {
+                'early': 'success',
+                'on-time': 'primary',
+                'late': 'warning',
+                'absent': 'error'
+            };
+            return statusClasses[status] || 'secondary';
+        }
+
+        function getStatusText(status) {
+            const statusTexts = {
+                'early': 'Temprano',
+                'on-time': 'A Tiempo',
+                'late': 'Tarde',
+                'absent': 'Ausente'
+            };
+            return statusTexts[status] || 'Pendiente';
+        }
+
+        function setupEventListeners() {
+            // Botones de acciones rápidas
+            document.getElementById('viewStudentsBtn').addEventListener('click', function() {
+                document.querySelector('.students-list').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            document.getElementById('attendanceReportBtn').addEventListener('click', function() {
+                generateAttendanceReport();
+            });
+
+            document.getElementById('notificationsBtn').addEventListener('click', function() {
+                document.querySelector('.notifications-panel').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            document.getElementById('scheduleBtn').addEventListener('click', function() {
+                showSchedule();
+            });
+
+            // Búsqueda de estudiantes
+            document.getElementById('studentSearch').addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                filterStudents(searchTerm);
+            });
+
+            // Exportar asistencia
+            document.getElementById('exportAttendanceBtn').addEventListener('click', function() {
+                exportAttendance();
+            });
+
+            // Botón de logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                if (confirm('¿Está seguro de que desea cerrar sesión?')) {
+                    localStorage.removeItem('softwolf_user');
+                    localStorage.removeItem('softwolf_token');
+                    localStorage.removeItem('softwolf_remember');
+                    window.location.href = '../index.html';
+                }
+            });
+        }
+
+        function viewStudentDetails(studentId) {
+            // Simular datos del estudiante
+            const mockStudentData = {
+                id: studentId,
+                name: 'Juan Pérez',
+                email: 'juan.perez@softwolf.edu',
+                guardian: 'María Pérez (madre)',
+                attendanceHistory: [
+                    { date: '2024-01-15', status: 'Presente', time: '06:12' },
+                    { date: '2024-01-14', status: 'Presente', time: '06:08' },
+                    { date: '2024-01-13', status: 'Ausente', time: '--:--' },
+                    { date: '2024-01-12', status: 'Presente', time: '06:15' },
+                    { date: '2024-01-11', status: 'Presente', time: '06:10' }
+                ]
+            };
+            
+            // Actualizar modal
+            document.getElementById('studentName').textContent = mockStudentData.name;
+            document.getElementById('studentId').textContent = mockStudentData.id;
+            document.getElementById('studentEmail').textContent = mockStudentData.email;
+            document.getElementById('studentGuardian').textContent = mockStudentData.guardian;
+            
+            // Mostrar historial de asistencia
+            const historyContainer = document.getElementById('attendanceHistory');
+            historyContainer.innerHTML = '';
+            
+            mockStudentData.attendanceHistory.forEach(record => {
+                const recordDiv = document.createElement('div');
+                recordDiv.className = 'attendance-record';
+                recordDiv.innerHTML = `
+                    <span class="date">${new Date(record.date).toLocaleDateString('es-ES')}</span>
+                    <span class="status ${record.status === 'Presente' ? 'present' : 'absent'}">${record.status}</span>
+                    <span class="time">${record.time}</span>
+                `;
+                historyContainer.appendChild(recordDiv);
+            });
+            
+            // Mostrar modal
+            document.getElementById('studentModal').style.display = 'flex';
+        }
+
+        function closeStudentModal() {
+            document.getElementById('studentModal').style.display = 'none';
+        }
+
+        function contactStudent(studentId) {
+            showNotification(`Abriendo chat con estudiante ${studentId}`, 'info');
+        }
+
+        function contactGuardian() {
+            showNotification('Enviando mensaje al acudiente...', 'info');
+        }
+
+        function filterStudents(searchTerm) {
+            const rows = document.querySelectorAll('#studentsTable tr');
+            
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+
+        function exportAttendance() {
+            showNotification('Exportando reporte de asistencia...', 'info');
+            
+            // Simular exportación
+            setTimeout(() => {
+                const link = document.createElement('a');
+                link.href = 'data:text/csv;charset=utf-8,Estudiante,Hora_Entrada,Estado,Asistencia_Semanal\nJuan Pérez,06:12,A Tiempo,5/5\nMaría García,06:08,Temprano,5/5';
+                link.download = 'asistencia_clase.csv';
+                link.click();
+                
+                showNotification('Reporte de asistencia exportado exitosamente', 'success');
+            }, 2000);
+        }
+
+        function generateAttendanceReport() {
+            showNotification('Generando reporte de asistencia...', 'info');
+            
+            // Simular generación de reporte
+            setTimeout(() => {
+                const link = document.createElement('a');
+                link.href = 'data:application/pdf;base64,JVBERi0xLjQKJcOkw7zDtsO...'; // PDF simulado
+                link.download = `reporte_asistencia_${new Date().toISOString().split('T')[0]}.pdf`;
+                link.click();
+                
+                showNotification('Reporte de asistencia generado exitosamente', 'success');
+            }, 3000);
+        }
+
+        function showSchedule() {
+            showNotification('Mostrando horario de clases...', 'info');
+            // Aquí se podría abrir un modal con el horario
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.addEventListener('click', function(e) {
+            const modal = document.getElementById('studentModal');
+            if (e.target === modal) {
+                closeStudentModal();
+            }
+        });
+    </script>
+
+    <style>
+        .notifications-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .notification-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-primary);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .notification-item i {
+            color: var(--primary-color);
+            margin-top: 0.25rem;
+        }
+
+        .notification-content h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .notification-content p {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-secondary);
+        }
+
+        .notification-time {
+            font-size: var(--font-size-sm);
+            color: var(--text-muted);
+        }
+
+        .attendance-record {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .attendance-record:last-child {
+            border-bottom: none;
+        }
+
+        .attendance-record .status.present {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+
+        .attendance-record .status.absent {
+            color: var(--error-color);
+            font-weight: 600;
+        }
+    </style>
+</body>
+</html> 

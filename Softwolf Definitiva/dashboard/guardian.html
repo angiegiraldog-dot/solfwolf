@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Protecciones de seguridad removidas para desarrollo -->
+    <title>Dashboard Acudiente - Softwolf</title>
+    <link rel="icon" type="image/png" href="../assets/image/logo.png">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header del Dashboard -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo-small">
+                    <img src="../assets/image/logo.png" alt="Softwolf Logo" class="logo-image-small">
+                    <span>Softwolf</span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <h1>Panel de Acudiente</h1>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="userName">Acudiente</span>
+                    <span id="userRole">Acudiente</span>
+                </div>
+                <div class="user-actions">
+                    <button id="profileBtn" class="btn-icon" title="Perfil">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                    <button id="logoutBtn" class="btn-icon" title="Cerrar Sesión">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Panel de Acciones Rápidas -->
+            <section class="quick-actions">
+                <h2>Acciones Rápidas</h2>
+                <div class="action-buttons">
+                    <button class="action-btn" id="viewStudentsBtn">
+                        <i class="fas fa-users"></i>
+                        <span>Ver Estudiantes</span>
+                    </button>
+                    <button class="action-btn" id="notificationsBtn">
+                        <i class="fas fa-bell"></i>
+                        <span>Notificaciones</span>
+                    </button>
+                    <button class="action-btn" id="contactTeachersBtn">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                        <span>Contactar Docentes</span>
+                    </button>
+                    <button class="action-btn" id="reportsBtn">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Reportes</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Resumen de Estudiantes -->
+            <section class="students-summary">
+                <h2>Mis Estudiantes</h2>
+                <div class="students-grid" id="studentsGrid">
+                    <!-- Los estudiantes se cargarán dinámicamente -->
+                </div>
+            </section>
+
+            <!-- Notificaciones -->
+            <section class="notifications-panel">
+                <h2>Notificaciones Recientes</h2>
+                <div class="notifications-list" id="notificationsList">
+                    <div class="notification-item">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="notification-content">
+                            <h4>Juan Pérez llegó a tiempo</h4>
+                            <p>Hora de llegada: 6:12 AM</p>
+                            <span class="notification-time">Hace 10 minutos</span>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div class="notification-content">
+                            <h4>María García llegó tarde</h4>
+                            <p>Hora de llegada: 6:25 AM</p>
+                            <span class="notification-time">Hace 30 minutos</span>
+                        </div>
+                    </div>
+                    <div class="notification-item">
+                        <i class="fas fa-info-circle"></i>
+                        <div class="notification-content">
+                            <h4>Mensaje del docente</h4>
+                            <p>Su hijo/a tuvo un excelente comportamiento hoy</p>
+                            <span class="notification-time">Hace 2 horas</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comunicación con Docentes -->
+            <section class="communication-panel">
+                <h2>Comunicación con Docentes</h2>
+                <div class="teachers-list" id="teachersList">
+                    <!-- Los docentes se cargarán dinámicamente -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de Detalles de Estudiante -->
+    <div id="studentModal" class="modal-overlay" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title">Detalles del Estudiante</h3>
+                <button class="modal-close" onclick="closeStudentModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="studentDetails">
+                    <div class="student-info">
+                        <h4 id="studentName">Nombre del Estudiante</h4>
+                        <p><strong>Grado:</strong> <span id="studentGrade"></span></p>
+                        <p><strong>Docente:</strong> <span id="studentTeacher"></span></p>
+                    </div>
+                    <div class="attendance-summary">
+                        <h4>Resumen de Asistencia</h4>
+                        <div class="attendance-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Asistencia del Mes:</span>
+                                <span class="stat-value" id="monthlyAttendance">95%</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Llegadas Tarde:</span>
+                                <span class="stat-value" id="lateArrivals">2</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Ausencias:</span>
+                                <span class="stat-value" id="absences">1</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="attendance-history">
+                        <h4>Historial de Asistencia (Últimos 7 días)</h4>
+                        <div id="attendanceHistory"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeStudentModal()">Cerrar</button>
+                <button class="btn btn-primary" onclick="contactTeacher()">Contactar Docente</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Contacto con Docente -->
+    <div id="contactModal" class="modal-overlay" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title">Contactar Docente</h3>
+                <button class="modal-close" onclick="closeContactModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="contactForm">
+                    <div class="form-field">
+                        <label for="contactSubject">Asunto</label>
+                        <input type="text" id="contactSubject" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="contactMessage">Mensaje</label>
+                        <textarea id="contactMessage" rows="5" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeContactModal()">Cancelar</button>
+                <button class="btn btn-primary" onclick="sendMessage()">Enviar Mensaje</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../js/utils.js"></script>
+    <script>
+        // Script específico para el dashboard de acudiente
+        document.addEventListener('DOMContentLoaded', function() {
+            // Modo standalone - sin verificación de autenticación
+            const userData = { firstName: 'Ana', lastName: 'López', role: 'acudiente' };
+            
+            // Actualizar información del usuario
+            updateUserInfo(userData);
+            
+            // Cargar datos de estudiantes
+            loadStudentsData();
+            
+            // Cargar docentes
+            loadTeachersData();
+            
+            // Configurar event listeners
+            setupEventListeners();
+        });
+
+        function updateUserInfo(userData) {
+            document.getElementById('userName').textContent = `${userData.firstName} ${userData.lastName}`;
+            document.getElementById('userRole').textContent = userData.role;
+        }
+
+        async function loadStudentsData() {
+            try {
+                // Simular carga de datos
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Simular datos de estudiantes
+                const mockStudents = [
+                    {
+                        id: 1,
+                        name: 'Juan Pérez',
+                        grade: '5to Grado',
+                        teacher: 'María García',
+                        status: 'present',
+                        entryTime: '06:12',
+                        attendance: '95%',
+                        image: '👦'
+                    },
+                    {
+                        id: 2,
+                        name: 'Ana Pérez',
+                        grade: '3er Grado',
+                        teacher: 'Carlos López',
+                        status: 'late',
+                        entryTime: '06:25',
+                        attendance: '88%',
+                        image: '👧'
+                    }
+                ];
+                
+                displayStudents(mockStudents);
+                
+            } catch (error) {
+                console.error('Error al cargar datos de estudiantes:', error);
+            }
+        }
+
+        function displayStudents(students) {
+            const grid = document.getElementById('studentsGrid');
+            grid.innerHTML = '';
+            
+            students.forEach(student => {
+                const card = document.createElement('div');
+                card.className = 'student-card';
+                card.innerHTML = `
+                    <div class="student-avatar">${student.image}</div>
+                    <div class="student-info">
+                        <h4>${student.name}</h4>
+                        <p>${student.grade}</p>
+                        <p>Docente: ${student.teacher}</p>
+                    </div>
+                    <div class="student-status">
+                        <span class="status-badge ${student.status}">${getStatusText(student.status)}</span>
+                        <p class="entry-time">${student.entryTime}</p>
+                        <p class="attendance">${student.attendance} asistencia</p>
+                    </div>
+                    <div class="student-actions">
+                        <button class="btn btn-sm btn-outline" onclick="viewStudentDetails(${student.id})">
+                            <i class="fas fa-eye"></i> Ver Detalles
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function loadTeachersData() {
+            // Simular datos de docentes
+            const mockTeachers = [
+                { id: 1, name: 'María García', subject: 'Matemáticas', email: 'maria.garcia@softwolf.edu' },
+                { id: 2, name: 'Carlos López', subject: 'Ciencias', email: 'carlos.lopez@softwolf.edu' },
+                { id: 3, name: 'Ana Rodríguez', subject: 'Lenguaje', email: 'ana.rodriguez@softwolf.edu' }
+            ];
+            
+            displayTeachers(mockTeachers);
+        }
+
+        function displayTeachers(teachers) {
+            const list = document.getElementById('teachersList');
+            list.innerHTML = '';
+            
+            teachers.forEach(teacher => {
+                const item = document.createElement('div');
+                item.className = 'teacher-item';
+                item.innerHTML = `
+                    <div class="teacher-info">
+                        <h4>${teacher.name}</h4>
+                        <p>${teacher.subject}</p>
+                        <p>${teacher.email}</p>
+                    </div>
+                    <div class="teacher-actions">
+                        <button class="btn btn-sm btn-primary" onclick="contactTeacher(${teacher.id})">
+                            <i class="fas fa-envelope"></i> Contactar
+                        </button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function getStatusText(status) {
+            const statusTexts = {
+                'present': 'Presente',
+                'late': 'Tarde',
+                'absent': 'Ausente'
+            };
+            return statusTexts[status] || 'Pendiente';
+        }
+
+        function setupEventListeners() {
+            // Botones de acciones rápidas
+            document.getElementById('viewStudentsBtn').addEventListener('click', function() {
+                document.querySelector('.students-summary').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            document.getElementById('notificationsBtn').addEventListener('click', function() {
+                document.querySelector('.notifications-panel').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            document.getElementById('contactTeachersBtn').addEventListener('click', function() {
+                document.querySelector('.communication-panel').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            document.getElementById('reportsBtn').addEventListener('click', function() {
+                generateReport();
+            });
+
+            // Botón de logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                if (confirm('¿Está seguro de que desea cerrar sesión?')) {
+                    localStorage.removeItem('softwolf_user');
+                    localStorage.removeItem('softwolf_token');
+                    localStorage.removeItem('softwolf_remember');
+                    window.location.href = '../index.html';
+                }
+            });
+        }
+
+        function viewStudentDetails(studentId) {
+            // Simular datos del estudiante
+            const mockStudentData = {
+                id: studentId,
+                name: 'Juan Pérez',
+                grade: '5to Grado',
+                teacher: 'María García',
+                monthlyAttendance: '95%',
+                lateArrivals: 2,
+                absences: 1,
+                attendanceHistory: [
+                    { date: '2024-01-15', status: 'Presente', time: '06:12' },
+                    { date: '2024-01-14', status: 'Presente', time: '06:08' },
+                    { date: '2024-01-13', status: 'Tarde', time: '06:25' },
+                    { date: '2024-01-12', status: 'Presente', time: '06:11' },
+                    { date: '2024-01-11', status: 'Ausente', time: '--:--' }
+                ]
+            };
+            
+            // Actualizar modal
+            document.getElementById('studentName').textContent = mockStudentData.name;
+            document.getElementById('studentGrade').textContent = mockStudentData.grade;
+            document.getElementById('studentTeacher').textContent = mockStudentData.teacher;
+            document.getElementById('monthlyAttendance').textContent = mockStudentData.monthlyAttendance;
+            document.getElementById('lateArrivals').textContent = mockStudentData.lateArrivals;
+            document.getElementById('absences').textContent = mockStudentData.absences;
+            
+            // Mostrar historial de asistencia
+            const historyContainer = document.getElementById('attendanceHistory');
+            historyContainer.innerHTML = '';
+            
+            mockStudentData.attendanceHistory.forEach(record => {
+                const recordDiv = document.createElement('div');
+                recordDiv.className = 'attendance-record';
+                recordDiv.innerHTML = `
+                    <span class="date">${new Date(record.date).toLocaleDateString('es-ES')}</span>
+                    <span class="status ${record.status === 'Presente' ? 'present' : record.status === 'Tarde' ? 'late' : 'absent'}">${record.status}</span>
+                    <span class="time">${record.time}</span>
+                `;
+                historyContainer.appendChild(recordDiv);
+            });
+            
+            // Mostrar modal
+            document.getElementById('studentModal').style.display = 'flex';
+        }
+
+        function closeStudentModal() {
+            document.getElementById('studentModal').style.display = 'none';
+        }
+
+        function contactTeacher(teacherId = null) {
+            document.getElementById('contactModal').style.display = 'flex';
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').style.display = 'none';
+            document.getElementById('contactForm').reset();
+        }
+
+        function sendMessage() {
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            if (!subject || !message) {
+                alert('Por favor complete todos los campos');
+                return;
+            }
+            
+            showNotification('Mensaje enviado exitosamente', 'success');
+            closeContactModal();
+        }
+
+        function generateReport() {
+            showNotification('Generando reporte de asistencia...', 'info');
+            
+            // Simular generación de reporte
+            setTimeout(() => {
+                const link = document.createElement('a');
+                link.href = 'data:application/pdf;base64,JVBERi0xLjQKJcOkw7zDtsO...'; // PDF simulado
+                link.download = `reporte_acudiente_${new Date().toISOString().split('T')[0]}.pdf`;
+                link.click();
+                
+                showNotification('Reporte generado exitosamente', 'success');
+            }, 3000);
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+
+        // Cerrar modales al hacer clic fuera
+        document.addEventListener('click', function(e) {
+            const studentModal = document.getElementById('studentModal');
+            const contactModal = document.getElementById('contactModal');
+            
+            if (e.target === studentModal) {
+                closeStudentModal();
+            }
+            if (e.target === contactModal) {
+                closeContactModal();
+            }
+        });
+    </script>
+
+    <style>
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .student-card {
+            background: var(--bg-primary);
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .student-avatar {
+            font-size: 2.5rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-secondary);
+            border-radius: 50%;
+        }
+
+        .student-info {
+            flex: 1;
+        }
+
+        .student-info h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .student-info p {
+            margin: 0.25rem 0;
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .student-status {
+            text-align: center;
+        }
+
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--border-radius);
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-badge.present {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .status-badge.late {
+            background: var(--warning-color);
+            color: white;
+        }
+
+        .status-badge.absent {
+            background: var(--error-color);
+            color: white;
+        }
+
+        .entry-time {
+            margin: 0.5rem 0 0.25rem 0;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .attendance {
+            margin: 0;
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+
+        .teachers-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .teacher-item {
+            background: var(--bg-primary);
+            border-radius: var(--border-radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .teacher-info h4 {
+            margin: 0 0 0.5rem 0;
+            color: var(--text-primary);
+        }
+
+        .teacher-info p {
+            margin: 0.25rem 0;
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .attendance-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background: var(--bg-secondary);
+            border-radius: var(--border-radius);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .stat-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .attendance-record {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .attendance-record:last-child {
+            border-bottom: none;
+        }
+
+        .attendance-record .status.present {
+            color: var(--success-color);
+            font-weight: 600;
+        }
+
+        .attendance-record .status.late {
+            color: var(--warning-color);
+            font-weight: 600;
+        }
+
+        .attendance-record .status.absent {
+            color: var(--error-color);
+            font-weight: 600;
+        }
+    </style>
+</body>
+</html> 

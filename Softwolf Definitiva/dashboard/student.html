@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Protecciones de seguridad removidas para desarrollo -->
+    <title>Dashboard Estudiante - Softwolf</title>
+    <link rel="icon" type="image/png" href="../assets/image/logo.png">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header del Dashboard -->
+        <header class="dashboard-header">
+            <div class="header-left">
+                <div class="logo-small">
+                    <img src="../assets/image/logo.png" alt="Softwolf Logo" class="logo-image-small">
+                    <span>Softwolf</span>
+                </div>
+            </div>
+            
+            <div class="header-center">
+                <h1>Panel de Estudiante</h1>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-info">
+                    <span id="userName">Estudiante</span>
+                    <span id="userRole">Estudiante</span>
+                </div>
+                <div class="user-actions">
+                    <button id="profileBtn" class="btn-icon" title="Perfil">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                    <button id="logoutBtn" class="btn-icon" title="Cerrar Sesión">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-main">
+            <!-- Panel de Asistencia -->
+            <section class="attendance-panel">
+                <h2>Registro de Asistencia</h2>
+                <div class="attendance-content">
+                    <div class="welcome-message">
+                        <h3>Bienvenido, <span id="studentName">Estudiante</span></h3>
+                        <p>Registra tu entrada o salida</p>
+                    </div>
+                    
+                    <div class="attendance-methods">
+                        <div class="method-card">
+                            <h4>Lector de Código QR</h4>
+                            <div class="qr-reader">
+                                <i class="fas fa-qrcode"></i>
+                                <button id="scanQRBtn" class="btn-primary">Escanear QR</button>
+                            </div>
+                        </div>
+                        
+                        <div class="method-card">
+                            <h4>Lector de Huellas</h4>
+                            <div class="fingerprint-reader">
+                                <i class="fas fa-fingerprint"></i>
+                                <button id="scanFingerprintBtn" class="btn-primary">Escanear Huella</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="attendance-status">
+                        <div class="status-card">
+                            <h4>Estado Actual</h4>
+                            <div class="status-info">
+                                <div class="status-item">
+                                    <span class="label">Hora de Ingreso:</span>
+                                    <span id="entryTime" class="value">--:--</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="label">Hora de Salida:</span>
+                                    <span id="exitTime" class="value">--:--</span>
+                                </div>
+                                <div class="status-item">
+                                    <span class="label">Estado:</span>
+                                    <span id="arrivalStatus" class="status-badge">Pendiente</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Información Personal -->
+            <section class="info-panel">
+                <h2>Información Personal</h2>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <i class="fas fa-user-graduate"></i>
+                        <h4>Datos del Estudiante</h4>
+                        <p id="studentInfo">Cargando información...</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h4>Horarios</h4>
+                        <p>Ingreso: 6:10 AM - 6:14 AM</p>
+                        <p>Tarde: Después de 6:14 AM</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Historial de Asistencia -->
+            <section class="attendance-history">
+                <h2>Historial de Asistencia</h2>
+                <div class="table-container">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Fecha</th>
+                                <th>Hora Entrada</th>
+                                <th>Hora Salida</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceHistory">
+                            <tr>
+                                <td colspan="4" class="text-center">Cargando historial...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de Perfil -->
+    <div id="profileModal" class="modal-overlay" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title">Perfil de Usuario</h3>
+                <button class="modal-close" onclick="closeProfileModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="profileInfo">
+                    <p><strong>Nombre:</strong> <span id="profileName"></span></p>
+                    <p><strong>Usuario:</strong> <span id="profileUsername"></span></p>
+                    <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+                    <p><strong>Rol:</strong> <span id="profileRole"></span></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeProfileModal()">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="../../js/utils.js"></script>
+    <script>
+        // Script específico para el dashboard de estudiante
+        document.addEventListener('DOMContentLoaded', function() {
+            // Modo standalone - sin verificación de autenticación
+            const userData = { firstName: 'Juan', lastName: 'Pérez', role: 'estudiante', username: 'juan.perez', email: 'juan.perez@softwolf.edu' };
+            
+            // Actualizar información del usuario
+            updateUserInfo(userData);
+            
+            // Cargar datos de asistencia
+            loadAttendanceData();
+            
+            // Configurar event listeners
+            setupEventListeners();
+        });
+
+        function updateUserInfo(userData) {
+            document.getElementById('userName').textContent = `${userData.firstName} ${userData.lastName}`;
+            document.getElementById('userRole').textContent = userData.role;
+            document.getElementById('studentName').textContent = `${userData.firstName} ${userData.lastName}`;
+            
+            // Actualizar información del perfil
+            document.getElementById('profileName').textContent = `${userData.firstName} ${userData.lastName}`;
+            document.getElementById('profileUsername').textContent = userData.username;
+            document.getElementById('profileEmail').textContent = userData.email;
+            document.getElementById('profileRole').textContent = userData.role;
+            
+            // Actualizar información del estudiante
+            document.getElementById('studentInfo').textContent = `${userData.firstName} ${userData.lastName} - ${userData.username}`;
+        }
+
+        async function loadAttendanceData() {
+            try {
+                // Simular carga de datos de asistencia
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Simular datos de asistencia
+                const mockAttendanceData = {
+                    entryTime: '06:12',
+                    exitTime: '--:--',
+                    status: 'on-time'
+                };
+                
+                updateAttendanceDisplay(mockAttendanceData);
+                loadAttendanceHistory();
+                
+            } catch (error) {
+                console.error('Error al cargar datos de asistencia:', error);
+            }
+        }
+
+        function updateAttendanceDisplay(data) {
+            const entryTimeElement = document.getElementById('entryTime');
+            const exitTimeElement = document.getElementById('exitTime');
+            const statusElement = document.getElementById('arrivalStatus');
+
+            if (entryTimeElement) {
+                entryTimeElement.textContent = data.entryTime || '--:--';
+            }
+            if (exitTimeElement) {
+                exitTimeElement.textContent = data.exitTime || '--:--';
+            }
+            if (statusElement) {
+                updateStatusBadge(statusElement, data.status);
+            }
+        }
+
+        function updateStatusBadge(element, status) {
+            element.classList.remove('pending', 'early', 'on-time', 'late');
+            element.classList.add(status);
+            
+            const statusTexts = {
+                'pending': 'Pendiente',
+                'early': 'Llegada Temprana',
+                'on-time': 'A Tiempo',
+                'late': 'Llegada Tarde'
+            };
+            
+            element.textContent = statusTexts[status] || 'Pendiente';
+        }
+
+        function loadAttendanceHistory() {
+            // Simular historial de asistencia
+            const mockHistory = [
+                { date: '2024-01-15', entry: '06:12', exit: '15:30', status: 'on-time' },
+                { date: '2024-01-14', entry: '06:08', exit: '15:25', status: 'early' },
+                { date: '2024-01-13', entry: '06:20', exit: '15:35', status: 'late' },
+                { date: '2024-01-12', entry: '06:11', exit: '15:28', status: 'on-time' }
+            ];
+            
+            const tbody = document.getElementById('attendanceHistory');
+            tbody.innerHTML = '';
+            
+            mockHistory.forEach(record => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${new Date(record.date).toLocaleDateString('es-ES')}</td>
+                    <td>${record.entry}</td>
+                    <td>${record.exit}</td>
+                    <td><span class="badge badge-${getStatusClass(record.status)}">${getStatusText(record.status)}</span></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function getStatusClass(status) {
+            const statusClasses = {
+                'early': 'success',
+                'on-time': 'primary',
+                'late': 'warning',
+                'pending': 'secondary'
+            };
+            return statusClasses[status] || 'secondary';
+        }
+
+        function getStatusText(status) {
+            const statusTexts = {
+                'early': 'Temprano',
+                'on-time': 'A Tiempo',
+                'late': 'Tarde',
+                'pending': 'Pendiente'
+            };
+            return statusTexts[status] || 'Pendiente';
+        }
+
+        function setupEventListeners() {
+            // Botón de escaneo QR
+            document.getElementById('scanQRBtn').addEventListener('click', async function() {
+                try {
+                    this.disabled = true;
+                    this.textContent = 'Escaneando...';
+                    
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+                    
+                    // Simular escaneo exitoso
+                    const newEntryTime = new Date().toLocaleTimeString('es-ES', { 
+                        hour: '2-digit', 
+                        minute: '2-digit' 
+                    });
+                    
+                    document.getElementById('entryTime').textContent = newEntryTime;
+                    updateStatusBadge(document.getElementById('arrivalStatus'), 'on-time');
+                    
+                    showNotification('Entrada registrada exitosamente', 'success');
+                    
+                } catch (error) {
+                    showNotification('Error al escanear código QR', 'error');
+                } finally {
+                    this.disabled = false;
+                    this.textContent = 'Escanear QR';
+                }
+            });
+
+            // Botón de escaneo de huellas
+            document.getElementById('scanFingerprintBtn').addEventListener('click', async function() {
+                try {
+                    this.disabled = true;
+                    this.textContent = 'Escaneando...';
+                    
+                    await new Promise(resolve => setTimeout(resolve, 3000));
+                    
+                    // Simular escaneo exitoso
+                    const newEntryTime = new Date().toLocaleTimeString('es-ES', { 
+                        hour: '2-digit', 
+                        minute: '2-digit' 
+                    });
+                    
+                    document.getElementById('entryTime').textContent = newEntryTime;
+                    updateStatusBadge(document.getElementById('arrivalStatus'), 'on-time');
+                    
+                    showNotification('Huella verificada y entrada registrada', 'success');
+                    
+                } catch (error) {
+                    showNotification('Error al verificar huella digital', 'error');
+                } finally {
+                    this.disabled = false;
+                    this.textContent = 'Escanear Huella';
+                }
+            });
+
+            // Botón de perfil
+            document.getElementById('profileBtn').addEventListener('click', function() {
+                document.getElementById('profileModal').style.display = 'flex';
+            });
+
+            // Botón de logout
+            document.getElementById('logoutBtn').addEventListener('click', function() {
+                if (confirm('¿Está seguro de que desea cerrar sesión?')) {
+                    localStorage.removeItem('softwolf_user');
+                    localStorage.removeItem('softwolf_token');
+                    localStorage.removeItem('softwolf_remember');
+                    window.location.href = '../index.html';
+                }
+            });
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profileModal').style.display = 'none';
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            }, 5000);
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.addEventListener('click', function(e) {
+            const modal = document.getElementById('profileModal');
+            if (e.target === modal) {
+                closeProfileModal();
+            }
+        });
+    </script>
+</body>
+</html> 

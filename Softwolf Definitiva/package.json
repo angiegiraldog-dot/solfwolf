@@ -1,0 +1,14 @@
+{
+  "name": "softwolf-frontend-standalone",
+  "version": "1.0.0",
+  "description": "Frontend standalone de Softwolf - Control de Asistencia Escolar",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "serve": "npx serve ."
+  },
+  "keywords": ["softwolf", "frontend", "html", "css", "javascript"],
+  "author": "Softwolf Team",
+  "license": "MIT"
+}
